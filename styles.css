@@ -298,3 +298,24 @@ html.age-ok .agegate { display: none; }
 .agegate-error { margin: 14px 0 0; color: #ffb4a6; font-size: 14px; font-weight: 500; }
 .agegate-form .btn { width: 100%; margin-top: 18px; }
 .agegate-fine { margin: 16px 0 0; font-size: 12px; color: #8f8676; }
+
+/* ---------- Announcement pop-up ---------- */
+.popup {
+  border: 0; padding: 0; margin: auto; width: calc(100% - 32px); max-width: 420px;
+  max-height: calc(100% - 32px); overflow: auto; background: transparent; color: #f3ede2;
+}
+.popup::backdrop { background: rgba(0,0,0,.7); backdrop-filter: blur(2px); }
+.popup[open] { animation: up .22s ease-out; }
+.popup-card {
+  position: relative; text-align: center; padding: 52px 24px 24px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(201, 162, 75, 0.18), transparent 60%),
+    var(--ink-2);
+  border: 1px solid rgba(201, 162, 75, 0.45); border-radius: 20px;
+}
+.popup h2 { font-family: var(--serif); font-size: 30px; line-height: 1.15; margin: 0 0 12px; color: var(--gold-hi); }
+.popup p { margin: 0 0 22px; font-size: 17px; color: #ece6da; }
+.popup .btn { width: 100%; }
+.popup-close { position: absolute; right: 8px; top: 8px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: transparent; color: #cfc6b6; font-size: 26px; line-height: 1; cursor: pointer; }
+.popup-close:hover { color: #fff; }
+@media (prefers-reduced-motion: reduce) { .popup[open] { animation: none; } }

@@ -19,7 +19,7 @@
     return n;
   }
   function shopUrl(b) {
-    return "https://taphouseliquor.com/shop?ch-query=" + encodeURIComponent(b.search || b.name);
+    return b.link || "https://taphouseliquor.com/shop?ch-query=" + encodeURIComponent(b.search || b.name);
   }
 
   // Detail sheet

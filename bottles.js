@@ -20,6 +20,7 @@
     photo    file name in img/bottles
     type     bourbon, rye, tequila or whiskey (used by the filter buttons)
     search   words to search on taphouseliquor.com (the card links there)
+    link     the bottle's own page on taphouseliquor.com. If it's there, the card links to it instead of the search.
 */
 
 window.SITE = {
@@ -28,6 +29,16 @@ window.SITE = {
 
   // Title for the bonus-points section. Change it each month.
   bonusTitle: "This month's 10x points bottles",
+
+  // Pop-up shown once per visit, after the 21+ check.
+  // lastDay is the last day it shows (year-month-day, store time). After that it stops by itself.
+  // To turn it off sooner, delete this whole popup block.
+  popup: {
+    heading: "Bourbon Day is coming this January",
+    body: "The cutoff to earn points is December 31st. Stay tuned for the official announcement.",
+    button: "Got it",
+    lastDay: "2026-12-31",
+  },
 };
 
 window.BONUS_BOTTLES = [
@@ -44,6 +55,7 @@ window.BONUS_BOTTLES = [
 
 window.SINGLE_BARRELS = [
   // Newest Tap House Picks (fall 2026)
+  { name: "Penelope Estate Collection Single Barrel", nickname: "T36", type: "bourbon", pick: true, isNew: true, points: "10x Points", details: ["10 Year", "104 Proof", "90 Bottles"], price: "$99.99", photo: "penelope-t36.jpg", link: "https://taphouseliquor.com/shop/product/penelope-single-barrel-estate-collection-tap-house-pick/6b05e65ca8836dcbe340721e" },
   { name: "Company Distilling Single Barrel, Cherry Wood Finish", type: "whiskey", pick: true, isNew: true, points: "10x Points", details: ["Tennessee Whiskey", "Cherry Wood Finish", "127.6 Proof"], price: "$69.99", photo: "company-cherry-wood.jpg", photo2: "company-cherry-wood-signed.jpg", search: "Company Distilling" },
   { name: "Rare Character Single Barrel, Kentucky Straight Bourbon", nickname: "T.A.S.S.A.", type: "bourbon", pick: true, isNew: true, points: "10x Points", details: ["11 Yr 1 Mo", "118.7 Proof", "Cask Strength"], price: "$109.99", photo: "rare-character-tassa.jpg", search: "Rare Character" },
   { name: "Blue Note Honey Rye Cask", type: "rye", pick: true, isNew: true, points: "10x Points", details: ["Honey Barrel Finish", "120.3 Proof", "Cask Strength"], price: "$69.99", photo: "blue-note-honey-rye.jpg", search: "Blue Note" },
