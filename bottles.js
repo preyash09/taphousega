@@ -28,7 +28,7 @@ window.SITE = {
   rankLookup: "https://script.google.com/macros/s/AKfycbw-ZimsVjAs_Vt2_SmmrAyR9WkTjwg-35QsbsZHpmUQUSMrEXjUQNadeFWz2DlHhN8m/exec",
 
   // Title for the bonus-points section. Change it each month.
-  bonusTitle: "This month's 10x points bottles",
+  bonusTitle: "December's 10x points bottles",
 
   // Pop-up shown once per visit, after the 21+ check.
   // lastDay is the last day it shows (year-month-day, store time). After that it stops by itself.
