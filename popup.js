@@ -1,26 +1,30 @@
 /*
-  Announcement pop-up. The words and the last day it shows are in bottles.js (SITE.popup).
+  Announcement pop-up. The words and the dates it shows are in bottles.js (SITE.popup).
   Shows once per browser session, only after the 21+ check has been passed.
 */
 (function () {
-  var p = (window.SITE || {}).popup;
-  var KEY = "th_popup_seen";
+  var list = [].concat((window.SITE || {}).popup || []);
   var root = document.documentElement;
-  if (!p || !p.heading || !window.HTMLDialogElement || !HTMLDialogElement.prototype.showModal) return;
+  if (!list.length || !window.HTMLDialogElement || !HTMLDialogElement.prototype.showModal) return;
 
-  // Today's date in store time (Eastern), as YYYY-MM-DD
-  function today() {
-    var out = {};
-    new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" })
-      .formatToParts(new Date()).forEach(function (x) { out[x.type] = x.value; });
-    return out.year + "-" + out.month + "-" + out.day;
+  // Now in store time (Eastern), as "YYYY-MM-DD HH:MM"
+  function now() {
+    var o = {};
+    new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+      .formatToParts(new Date()).forEach(function (x) { o[x.type] = x.value; });
+    return o.year + "-" + o.month + "-" + o.day + " " + o.hour + ":" + o.minute;
   }
-  // A missing or mistyped last day means the pop-up stays off
-  function live() {
-    return /^\d{4}-\d{2}-\d{2}$/.test(p.lastDay || "") && today() <= p.lastDay;
+  // A missing or mistyped last day (or a mistyped start) means that pop-up stays off
+  function live(p) {
+    var t = now();
+    if (!p || !p.heading || !/^\d{4}-\d{2}-\d{2}$/.test(p.lastDay || "") || t.slice(0, 10) > p.lastDay) return false;
+    if (p.showFrom && !(/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(p.showFrom) && t >= p.showFrom)) return false;
+    return true;
   }
-  function seen() {
-    try { return sessionStorage.getItem(KEY) === "1"; } catch (e) { return false; }
+  // Each pop-up is shown once per browser session (a new one still shows after an older one was seen)
+  function key(p) { return "th_popup_seen:" + p.heading; }
+  function seen(p) {
+    try { return sessionStorage.getItem(key(p)) === "1"; } catch (e) { return false; }
   }
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -30,8 +34,9 @@
   }
 
   function open() {
-    if (!live() || seen()) return;
-    try { sessionStorage.setItem(KEY, "1"); } catch (e) {}
+    var p = list.filter(live)[0];
+    if (!p || seen(p)) return;
+    try { sessionStorage.setItem(key(p), "1"); } catch (e) {}
 
     var box = el("dialog", "popup");
     box.setAttribute("aria-labelledby", "popup-title");
@@ -47,14 +52,29 @@
     var ok = el("button", "btn btn-gold", p.button || "Got it");
     ok.type = "button";
     ok.autofocus = true;
-    [x, h, t, ok].forEach(function (n) { card.appendChild(n); });
+    var parts = [x];
+    if (p.photo) {
+      var img = el("img", "popup-photo");
+      img.src = "img/bottles/" + p.photo;
+      img.alt = "";
+      parts.push(img);
+    }
+    parts.push(h, t);
+    if (p.note) parts.push(el("p", "popup-note", p.note));
+    parts.push(ok);
+    parts.forEach(function (n) { card.appendChild(n); });
     box.appendChild(card);
     document.body.appendChild(box);
 
     var before = document.activeElement;
     function close() { box.close(); }
     x.addEventListener("click", close);
-    ok.addEventListener("click", close);
+    ok.addEventListener("click", function () {
+      close();
+      var to = p.href && p.href.charAt(0) === "#" && document.querySelector(p.href);
+      if (to) to.scrollIntoView({ behavior: "smooth" });
+      else if (p.href) window.location.href = p.href;
+    });
     // Tap outside: only when the press also started outside the card
     var downOutside = false;
     box.addEventListener("pointerdown", function (e) { downOutside = e.target === box; });

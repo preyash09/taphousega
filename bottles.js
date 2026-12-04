@@ -37,14 +37,31 @@ window.SITE = {
   bonusTitle: "December's 10x points bottles",
 
   // Pop-up shown once per visit, after the 21+ check.
-  // lastDay is the last day it shows (year-month-day, store time). After that it stops by itself.
-  // To turn it off sooner, delete this whole popup block.
-  popup: {
-    heading: "Bourbon Day is coming this January",
-    body: "The cutoff to earn points is December 31st. Stay tuned for the official announcement.",
-    button: "Got it",
-    lastDay: "2026-12-31",
-  },
+  // You can list more than one. The first one that's live right now is the one that shows.
+  //   showFrom  when it starts, store time (Eastern), like "2026-12-06 11:00". Leave out to start now.
+  //   lastDay   the last day it shows (year-month-day, store time). After that it stops by itself.
+  //   note      a smaller second line (optional)
+  //   photo     a photo from img/bottles (optional)
+  //   href      where the button goes, like "#barrels" (optional; without it the button just closes)
+  // To turn one off sooner, delete its whole { ... }, block.
+  popup: [
+    {
+      heading: "Two new Tap House Picks",
+      body: "Weller Full Proof and Mallory's Pick, sold together as a two-bottle set. On sale Mon Dec 7, 5 PM.",
+      note: "Bourbon Day is coming this January. The cutoff to earn points is December 31st.",
+      photo: "holiday-picks-pair.jpg",
+      button: "See the picks",
+      href: "#barrels",
+      showFrom: "2026-12-06 11:00",
+      lastDay: "2026-12-31",
+    },
+    {
+      heading: "Bourbon Day is coming this January",
+      body: "The cutoff to earn points is December 31st. Stay tuned for the official announcement.",
+      button: "Got it",
+      lastDay: "2026-12-31",
+    },
+  ],
 };
 
 window.BONUS_BOTTLES = [

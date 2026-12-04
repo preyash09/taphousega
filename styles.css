@@ -319,6 +319,10 @@ html.age-ok .agegate { display: none; }
 .popup h2 { font-family: var(--serif); font-size: 30px; line-height: 1.15; margin: 0 0 12px; color: var(--gold-hi); }
 .popup p { margin: 0 0 22px; font-size: 17px; color: #ece6da; }
 .popup .btn { width: 100%; }
+.popup-card:has(.popup-photo) { padding-top: 16px; }
+.popup-photo { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 62%; border-radius: 12px; margin: 0 0 18px; }
+.popup .popup-note { font-size: 15px; color: #cfc6b6; margin-top: -10px; }
 .popup-close { position: absolute; right: 8px; top: 8px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: transparent; color: #cfc6b6; font-size: 26px; line-height: 1; cursor: pointer; }
 .popup-close:hover { color: #fff; }
+.popup-card:has(.popup-photo) .popup-close { top: 24px; right: 24px; z-index: 1; background: rgba(15,14,13,.72); color: #fff; }
 @media (prefers-reduced-motion: reduce) { .popup[open] { animation: none; } }
