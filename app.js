@@ -18,6 +18,18 @@
     if (text != null) n.textContent = text;
     return n;
   }
+  // Now in store time (Eastern), as "YYYY-MM-DD HH:MM"
+  function nowET() {
+    var o = {};
+    new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+      .formatToParts(new Date()).forEach(function (x) { o[x.type] = x.value; });
+    return o.year + "-" + o.month + "-" + o.day + " " + o.hour + ":" + o.minute;
+  }
+  // A bottle with showFrom stays hidden until then. A mistyped showFrom keeps it hidden.
+  function shown(b) {
+    if (!b.showFrom) return true;
+    return /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(b.showFrom) && nowET() >= b.showFrom;
+  }
   function shopUrl(b) {
     return b.link || "https://taphouseliquor.com/shop?ch-query=" + encodeURIComponent(b.search || b.name);
   }
@@ -36,7 +48,7 @@
       [b.photo, b.photo2].forEach(function (p, i) {
         var t = el("button", "thumb");
         t.type = "button";
-        t.setAttribute("aria-label", i ? "Show back of bottle" : "Show front of bottle");
+        t.setAttribute("aria-label", i ? "Show second photo" : "Show first photo");
         if (!i) t.setAttribute("aria-current", "true");
         var im = el("img"); im.src = "img/bottles/" + p; im.alt = "";
         t.appendChild(im);
@@ -56,8 +68,10 @@
     var chips = $(".js-sheet-chips"); chips.innerHTML = "";
     (b.details || []).forEach(function (d) { chips.appendChild(el("span", "chip", d)); });
     if (b.type) chips.appendChild(el("span", "chip", b.type.charAt(0).toUpperCase() + b.type.slice(1)));
-    $(".js-sheet-price").textContent = b.price || "Ask in store for price";
+    (b.about ? [b.about] : []).concat(b.notes || []).forEach(function (t) { chips.appendChild(el("p", "card-note", t)); });
+    $(".js-sheet-price").textContent = b.price || b.priceNote || "Ask in store for price";
     $(".js-sheet-shop").href = shopUrl(b);
+    $(".js-sheet-shop").hidden = b.shop === false;
     if (sheet.showModal) sheet.showModal(); else window.open(shopUrl(b), "_blank");
   }
   if (sheet) {
@@ -91,7 +105,8 @@
       b.details.forEach(function (d) { chips.appendChild(el("span", "chip", d)); });
       body.appendChild(chips);
     }
-    body.appendChild(el("p", "card-price", b.price || "Ask in store"));
+    (b.notes || []).forEach(function (t) { body.appendChild(el("p", "card-note", t)); });
+    body.appendChild(el("p", "card-price", b.price || b.priceNote || "Ask in store"));
     c.appendChild(body);
     c.addEventListener("click", function () { openSheet(b); });
     return c;
@@ -103,11 +118,11 @@
   }
 
   // Bonus section: any pick below that has points shows here first, then the bonus list
-  var pickBonus = (window.SINGLE_BARRELS || []).filter(function (b) { return b.points && !b.soldOut; });
-  render($(".js-bonus"), pickBonus.concat(window.BONUS_BOTTLES || []));
+  var barrels = (window.SINGLE_BARRELS || []).filter(shown);
+  var pickBonus = barrels.filter(function (b) { return b.points && !b.soldOut; });
+  render($(".js-bonus"), pickBonus.concat((window.BONUS_BOTTLES || []).filter(shown)));
 
   // Single barrels with filters
-  var barrels = window.SINGLE_BARRELS || [];
   var filters = [
     { key: "all", label: "All", test: function () { return true; } },
     { key: "bourbon", label: "Bourbon", test: function (b) { return b.type === "bourbon"; } },
