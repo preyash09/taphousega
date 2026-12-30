@@ -29,9 +29,11 @@
              Before then it's hidden. A mistyped date keeps it hidden. Leave it out to show it now.
 */
 
+// Link for the "Check your rank" buttons (the pop-up uses it too)
+var RANK_LINK = "https://script.google.com/macros/s/AKfycbw-ZimsVjAs_Vt2_SmmrAyR9WkTjwg-35QsbsZHpmUQUSMrEXjUQNadeFWz2DlHhN8m/exec";
+
 window.SITE = {
-  // Link for the "Check your rank" button
-  rankLookup: "https://script.google.com/macros/s/AKfycbw-ZimsVjAs_Vt2_SmmrAyR9WkTjwg-35QsbsZHpmUQUSMrEXjUQNadeFWz2DlHhN8m/exec",
+  rankLookup: RANK_LINK,
 
   // Title for the bonus-points section. Change it each month.
   bonusTitle: "December's 10x points bottles",
@@ -46,20 +48,25 @@ window.SITE = {
   // To turn one off sooner, delete its whole { ... }, block.
   popup: [
     {
-      heading: "Two new Tap House Picks",
-      body: "Weller Full Proof and Mallory's Pick, sold together as a two-bottle set. On sale Mon Dec 7, 5 PM.",
-      note: "Bourbon Day is coming this January. The cutoff to earn points is December 31st.",
-      photo: "holiday-picks-pair.jpg",
-      button: "See the picks",
-      href: "#barrels",
-      showFrom: "2026-12-06 11:00",
+      heading: "Last 2 days to earn points",
+      body: "Points close December 31. Bourbon Day is Saturday, January 23.",
+      button: "Got it",
+      lastDay: "2026-12-30",
+    },
+    {
+      heading: "Last day to earn points",
+      body: "Points close today, December 31. Bourbon Day is Saturday, January 23.",
+      button: "Got it",
+      showFrom: "2026-12-31 00:00",
       lastDay: "2026-12-31",
     },
     {
-      heading: "Bourbon Day is coming this January",
-      body: "The cutoff to earn points is December 31st. Stay tuned for the official announcement.",
-      button: "Got it",
-      lastDay: "2026-12-31",
+      heading: "Bourbon Day is Saturday, January 23",
+      body: "Points closed December 31. Check your rank to see where you stand.",
+      button: "Check your rank",
+      href: RANK_LINK,
+      showFrom: "2027-01-01 00:00",
+      lastDay: "2027-01-23",
     },
   ],
 };
