@@ -85,8 +85,7 @@ window.BONUS_BOTTLES = [
 
 window.SINGLE_BARRELS = [
   // Holiday two-bottle set (shows from Sun Dec 6, 11 AM Eastern)
-  { name: "Weller Full Proof", type: "bourbon", pick: true, isNew: true, details: ["Wheated Bourbon"], notes: ["Sold together as a two-bottle set"], priceNote: "On sale Mon Dec 7, 5 PM", photo: "weller-full-proof-tap-house-pick.jpg", photo2: "holiday-picks-pair.jpg", shop: false, showFrom: "2026-12-06 11:00" },
-  { name: "Green River Wheated Single Barrel", nickname: "Mallory's Pick", type: "bourbon", pick: true, isNew: true, details: ["Wheated Bourbon", "Single Barrel"], about: "Named for Mallory on our team, who helped pick it.", notes: ["Sold together as a two-bottle set"], priceNote: "On sale Mon Dec 7, 5 PM", photo: "mallorys-pick-green-river.jpg", photo2: "holiday-picks-pair.jpg", shop: false, showFrom: "2026-12-06 11:00" },
+  { name: "Green River Wheated Single Barrel", nickname: "Mallory's Pick", type: "bourbon", pick: true, isNew: true, details: ["Wheated Bourbon", "Single Barrel"], about: "Named for Mallory on our team, who helped pick it.", notes: ["Sold together as a two-bottle set"], priceNote: "On sale Mon Dec 7, 5 PM", photo: "mallorys-pick-green-river.jpg", shop: false, showFrom: "2026-12-06 11:00" },
 
   // Newest Tap House Picks (fall 2026)
   { name: "Penelope Estate Collection Single Barrel", nickname: "T36", type: "bourbon", pick: true, isNew: true, points: "10x Points", details: ["10 Year", "104 Proof", "90 Bottles"], price: "$99.99", photo: "penelope-t36.jpg", link: "https://taphouseliquor.com/shop/product/penelope-single-barrel-estate-collection-tap-house-pick/6b05e65ca8836dcbe340721e" },
