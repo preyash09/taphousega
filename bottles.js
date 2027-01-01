@@ -84,9 +84,6 @@ window.BONUS_BOTTLES = [
 ];
 
 window.SINGLE_BARRELS = [
-  // Holiday two-bottle set (shows from Sun Dec 6, 11 AM Eastern)
-  { name: "Green River Wheated Single Barrel", nickname: "Mallory's Pick", type: "bourbon", pick: true, isNew: true, details: ["Wheated Bourbon", "Single Barrel"], about: "Named for Mallory on our team, who helped pick it.", notes: ["Sold together as a two-bottle set"], priceNote: "On sale Mon Dec 7, 5 PM", photo: "mallorys-pick-green-river.jpg", shop: false, showFrom: "2026-12-06 11:00" },
-
   // Newest Tap House Picks (fall 2026)
   { name: "Penelope Estate Collection Single Barrel", nickname: "T36", type: "bourbon", pick: true, isNew: true, points: "10x Points", details: ["10 Year", "104 Proof", "90 Bottles"], price: "$99.99", photo: "penelope-t36.jpg", link: "https://taphouseliquor.com/shop/product/penelope-single-barrel-estate-collection-tap-house-pick/6b05e65ca8836dcbe340721e" },
   { name: "Company Distilling Single Barrel, Cherry Wood Finish", type: "whiskey", pick: true, isNew: true, points: "10x Points", details: ["Tennessee Whiskey", "Cherry Wood Finish", "127.6 Proof"], price: "$69.99", photo: "company-cherry-wood.jpg", photo2: "company-cherry-wood-signed.jpg", search: "Company Distilling" },
