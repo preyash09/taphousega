@@ -16,8 +16,8 @@ To add a photo: open the `img/bottles` folder, click **Add file → Upload files
 Examples:
 - Mark a bottle sold out: add `soldOut: true,` to its line.
 - Every bottle on the site is a Tap House Pick, so give each new bottle `pick: true,` (that shows the gold tag).
-- Rename the bonus section for a new month: change `bonusTitle` near the top.
-- Put a Tap House Pick on 10x points: add `points: "10x Points",` to its line. It shows in the 10x section too. Remove it when the month ends.
+- Rename the 10x section: change `bonusTitle` near the top.
+- Show a Tap House Pick in the 10x section too: add `top: true,` to its line.
 
 ## Other files
 

@@ -34,10 +34,13 @@
     return b.link || "https://taphouseliquor.com/shop?ch-query=" + encodeURIComponent(b.search || b.name);
   }
 
+  // Shown until a bottle has its own photo
+  var NO_PHOTO = "photo-coming-soon.jpg";
+
   // Detail sheet
   var sheet = $(".js-sheet");
   function openSheet(b) {
-    $(".js-sheet-img").src = b.photo ? "img/bottles/" + b.photo : "";
+    $(".js-sheet-img").src = "img/bottles/" + (b.photo || NO_PHOTO);
     $(".js-sheet-img").alt = b.name;
     $(".js-sheet-name").textContent = b.name;
     var nick = $(".js-sheet-nick");
@@ -83,14 +86,12 @@
     c.type = "button";
     c.setAttribute("aria-label", b.name + (b.price ? ", " + b.price : "") + ". Show details");
     var photo = el("div", "card-photo");
-    if (b.photo) {
-      var img = el("img");
-      img.src = "img/bottles/" + b.photo;
-      img.alt = "";
-      img.loading = "lazy";
-      img.decoding = "async";
-      photo.appendChild(img);
-    }
+    var img = el("img");
+    img.src = "img/bottles/" + (b.photo || NO_PHOTO);
+    img.alt = "";
+    img.loading = "lazy";
+    img.decoding = "async";
+    photo.appendChild(img);
     if (b.soldOut) photo.appendChild(el("span", "badge badge-soldout", "Sold out"));
     else if (b.pick) photo.appendChild(el("span", "badge", "Tap House Pick"));
     if (b.points) photo.appendChild(el("span", "badge badge-points", b.points));
@@ -117,9 +118,9 @@
     list.forEach(function (b) { box.appendChild(card(b)); });
   }
 
-  // Bonus section: any pick below that has points shows here first, then the bonus list
+  // Bonus section: picks marked top show here first, then the bonus list
   var barrels = (window.SINGLE_BARRELS || []).filter(shown);
-  var pickBonus = barrels.filter(function (b) { return b.points && !b.soldOut; });
+  var pickBonus = barrels.filter(function (b) { return b.top && b.points && !b.soldOut; });
   render($(".js-bonus"), pickBonus.concat((window.BONUS_BOTTLES || []).filter(shown)));
 
   // Single barrels with filters
